@@ -1,3 +1,25 @@
 .places {
     margin-top: 24px;
 }
+
+.button {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    margin-bottom: 24px;
+    background-color: #333;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
