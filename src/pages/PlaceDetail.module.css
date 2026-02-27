@@ -13,6 +13,27 @@
     margin-bottom: 2rem;
 }
 
+.meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    background: #f0f0f0;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: #555;
+}
+
+.location {
+    font-size: 0.85rem;
+    color: #999;
+}
+
 .header h2 {
     font-size: 1.5rem;
     margin-bottom: 0.5rem;
@@ -21,6 +42,14 @@
 .header p {
     color: #555;
     line-height: 1.6;
+}
+
+.mapLink {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: #333;
+    text-decoration: underline;
 }
 
 .section {
@@ -113,4 +142,28 @@
 
 .submitBtn:hover {
     background-color: #555;
+}
+
+.reviewHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.reviewer {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.loginPrompt {
+    color: #999;
+    font-size: 0.9rem;
+    margin-top: 1rem;
+}
+
+.loginPrompt a {
+    color: #333;
+    font-weight: 600;
+    text-decoration: underline;
 }

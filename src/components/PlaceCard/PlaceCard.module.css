@@ -14,6 +14,27 @@
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
 }
 
+.cardHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    background: #f0f0f0;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    color: #555;
+}
+
+.location {
+    font-size: 0.8rem;
+    color: #999;
+}
+
 .name {
     margin-bottom: 0.75rem;
     font-size: 1.1rem;

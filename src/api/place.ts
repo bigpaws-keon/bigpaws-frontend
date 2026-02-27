@@ -1,5 +1,5 @@
 import api from './axios';
-import type { Place } from '../types/place';
+import type { Place, PlaceCreateRequest } from '../types/place';
 
 export const getPlaces = async (): Promise<Place[]> => {
     const response = await api.get('/api/places');
@@ -11,7 +11,7 @@ export const getPlace = async (id: number): Promise<Place> => {
     return response.data;
 };
 
-export const createPlace = async (name: string, description: string): Promise<Place> => {
-    const response = await api.post('/api/places', { name, description });
+export const createPlace = async (request: PlaceCreateRequest): Promise<Place> => {
+    const response = await api.post('/api/places', request);
     return response.data;
 };

@@ -1,0 +1,65 @@
+.container {
+    max-width: 400px;
+    margin: 2rem auto;
+}
+
+.container h2 {
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.field label {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.field input {
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.submitBtn {
+    padding: 0.6rem;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.submitBtn:hover {
+    background-color: #555;
+}
+
+.error {
+    color: #e53e3e;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.link {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.link a {
+    color: #333;
+    font-weight: 600;
+    text-decoration: underline;
+}

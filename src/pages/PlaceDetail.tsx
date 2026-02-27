@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getPlace } from '../api/place';
 import { getReviews, createReview } from '../api/review';
+import { useAppSelector } from '../store/hooks';
+import { CATEGORY_LABEL } from '../constants/place';
 import type { Place } from '../types/place';
 import type { Review } from '../types/review';
 import styles from './PlaceDetail.module.css';
@@ -15,6 +17,7 @@ function PlaceDetail() {
     const [sizeScore, setSizeScore] = useState(3);
     const [bigDogScore, setBigDogScore] = useState(3);
 
+    const { user } = useAppSelector((state) => state.auth);
     const placeId = Number(id);
 
     useEffect(() => {
@@ -41,8 +44,19 @@ function PlaceDetail() {
             <Link to="/" className={styles.back}>← 목록으로</Link>
 
             <div className={styles.header}>
+                <div className={styles.meta}>
+                    <span className={styles.badge}>{CATEGORY_LABEL[place.category] || place.category}</span>
+                    <span className={styles.location}>
+                        {[place.region, place.district, place.neighborhood].filter(Boolean).join(' ')}
+                    </span>
+                </div>
                 <h2>{place.name}</h2>
                 <p>{place.description}</p>
+                {place.mapUrl && (
+                    <a href={place.mapUrl} target="_blank" rel="noopener noreferrer" className={styles.mapLink}>
+                        지도에서 보기
+                    </a>
+                )}
             </div>
 
             <div className={styles.section}>
@@ -53,10 +67,13 @@ function PlaceDetail() {
                     <ul className={styles.reviewList}>
                         {reviews.map((review) => (
                             <li key={review.id} className={styles.reviewItem}>
-                                <div className={styles.scores}>
-                                    <span>친절도 {review.kindnessScore}</span>
-                                    <span>매장크기 {review.sizeScore}</span>
-                                    <span>대형견 {review.bigDogScore}</span>
+                                <div className={styles.reviewHeader}>
+                                    <span className={styles.reviewer}>{review.nickname}</span>
+                                    <div className={styles.scores}>
+                                        <span>친절도 {review.kindnessScore}</span>
+                                        <span>매장크기 {review.sizeScore}</span>
+                                        <span>대형견 {review.bigDogScore}</span>
+                                    </div>
                                 </div>
                                 <p>{review.content}</p>
                             </li>
@@ -65,30 +82,36 @@ function PlaceDetail() {
                 )}
             </div>
 
-            <div className={styles.section}>
-                <h3>리뷰 작성</h3>
-                <form onSubmit={handleSubmit} className={styles.form}>
-                    <div className={styles.scoreInputs}>
-                        <div className={styles.field}>
-                            <label>친절도 (1~5)</label>
-                            <input type="number" min={1} max={5} value={kindnessScore} onChange={(e) => setKindnessScore(Number(e.target.value))} />
+            {user ? (
+                <div className={styles.section}>
+                    <h3>리뷰 작성</h3>
+                    <form onSubmit={handleSubmit} className={styles.form}>
+                        <div className={styles.scoreInputs}>
+                            <div className={styles.field}>
+                                <label>친절도 (1~5)</label>
+                                <input type="number" min={1} max={5} value={kindnessScore} onChange={(e) => setKindnessScore(Number(e.target.value))} />
+                            </div>
+                            <div className={styles.field}>
+                                <label>매장크기 (1~5)</label>
+                                <input type="number" min={1} max={5} value={sizeScore} onChange={(e) => setSizeScore(Number(e.target.value))} />
+                            </div>
+                            <div className={styles.field}>
+                                <label>대형견 수용도 (1~5)</label>
+                                <input type="number" min={1} max={5} value={bigDogScore} onChange={(e) => setBigDogScore(Number(e.target.value))} />
+                            </div>
                         </div>
                         <div className={styles.field}>
-                            <label>매장크기 (1~5)</label>
-                            <input type="number" min={1} max={5} value={sizeScore} onChange={(e) => setSizeScore(Number(e.target.value))} />
+                            <label>경험담</label>
+                            <textarea value={content} onChange={(e) => setContent(e.target.value)} rows={4} />
                         </div>
-                        <div className={styles.field}>
-                            <label>대형견 수용도 (1~5)</label>
-                            <input type="number" min={1} max={5} value={bigDogScore} onChange={(e) => setBigDogScore(Number(e.target.value))} />
-                        </div>
-                    </div>
-                    <div className={styles.field}>
-                        <label>경험담</label>
-                        <textarea value={content} onChange={(e) => setContent(e.target.value)} rows={4} />
-                    </div>
-                    <button type="submit" className={styles.submitBtn}>리뷰 등록</button>
-                </form>
-            </div>
+                        <button type="submit" className={styles.submitBtn}>리뷰 등록</button>
+                    </form>
+                </div>
+            ) : (
+                <p className={styles.loginPrompt}>
+                    <Link to="/login">로그인</Link> 후 리뷰를 작성할 수 있습니다.
+                </p>
+            )}
         </div>
     );
 }

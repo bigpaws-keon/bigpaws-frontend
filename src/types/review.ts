@@ -4,6 +4,7 @@ export interface Review {
     kindnessScore: number;
     sizeScore: number;
     bigDogScore: number;
+    nickname: string;
 }
 
 export interface ReviewCreateRequest {
