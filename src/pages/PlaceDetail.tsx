@@ -9,7 +9,7 @@ import type { Place } from '../types/place';
 import type { Review } from '../types/review';
 import styles from './PlaceDetail.module.css';
 
-const API_BASE = 'http://localhost:8080';
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8080';
 
 function PlaceDetail() {
     const { id } = useParams();
