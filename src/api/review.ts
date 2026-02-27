@@ -6,7 +6,20 @@ export const getReviews = async (placeId: number): Promise<Review[]> => {
     return response.data;
 };
 
-export const createReview = async (placeId: number, request: ReviewCreateRequest): Promise<Review> => {
-    const response = await api.post(`/api/places/${placeId}/reviews`, request);
+export const createReview = async (
+    placeId: number,
+    request: ReviewCreateRequest,
+    images?: File[],
+): Promise<Review> => {
+    const formData = new FormData();
+    formData.append('review', new Blob([JSON.stringify(request)], { type: 'application/json' }));
+
+    if (images) {
+        images.forEach((file) => formData.append('images', file));
+    }
+
+    const response = await api.post(`/api/places/${placeId}/reviews`, formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+    });
     return response.data;
 };

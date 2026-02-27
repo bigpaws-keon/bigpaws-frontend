@@ -68,6 +68,27 @@
     font-size: 0.9rem;
 }
 
+/* 갤러리 */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+}
+
+.galleryImage {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.galleryImage:hover {
+    opacity: 0.8;
+}
+
+/* 리뷰 리스트 */
 .reviewList {
     list-style: none;
     display: flex;
@@ -82,14 +103,64 @@
     background: white;
 }
 
+.reviewBody {
+    display: flex;
+    gap: 1rem;
+}
+
+.reviewContent {
+    flex: 1;
+    min-width: 0;
+}
+
+.reviewHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.reviewer {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
 .scores {
     display: flex;
     gap: 1rem;
     font-size: 0.85rem;
     color: #666;
-    margin-bottom: 0.5rem;
 }
 
+/* 리뷰 카드 썸네일 */
+.reviewThumbnail {
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+    position: relative;
+    cursor: pointer;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.reviewThumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.imageCount {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    font-size: 0.7rem;
+    padding: 1px 5px;
+    border-radius: 4px;
+}
+
+/* 리뷰 작성 폼 */
 .form {
     display: flex;
     flex-direction: column;
@@ -112,7 +183,7 @@
     color: #666;
 }
 
-.field input,
+.field input[type="number"],
 .field textarea {
     padding: 0.5rem;
     border: 1px solid #ddd;
@@ -120,13 +191,57 @@
     font-size: 0.9rem;
 }
 
-.field input {
+.field input[type="number"] {
     width: 80px;
 }
 
 .field textarea {
     width: 100%;
     resize: vertical;
+}
+
+.field input[type="file"] {
+    font-size: 0.85rem;
+}
+
+/* 이미지 미리보기 */
+.previewRow {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.previewItem {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.previewItem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.removeBtn {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 20px;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
 }
 
 .submitBtn {
@@ -142,18 +257,6 @@
 
 .submitBtn:hover {
     background-color: #555;
-}
-
-.reviewHeader {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 0.5rem;
-}
-
-.reviewer {
-    font-weight: 600;
-    font-size: 0.9rem;
 }
 
 .loginPrompt {

@@ -5,6 +5,7 @@ export interface Review {
     sizeScore: number;
     bigDogScore: number;
     nickname: string;
+    imageUrls: string[];
 }
 
 export interface ReviewCreateRequest {
