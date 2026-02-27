@@ -5,13 +5,17 @@ import styles from './PlaceCard.module.css';
 function PlaceCard({ place }: { place: Place }) {
     return (
         <Link to={`/places/${place.id}`} className={styles.card}>
-            <h3>{place.name}</h3>
-            <ul className={styles.ratings}>
-                <li>친절도 4.5</li>
-                <li>매장크기 3.0</li>
-                <li>대형견 4.2</li>
-            </ul>
-            <p>{place.description}</p>
+            <h3 className={styles.name}>{place.name}</h3>
+            {place.reviewCount > 0 ? (
+                <ul className={styles.ratings}>
+                    <li>친절도 {place.avgKindnessScore}</li>
+                    <li>매장크기 {place.avgSizeScore}</li>
+                    <li>대형견 {place.avgBigDogScore}</li>
+                </ul>
+            ) : (
+                <p className={styles.noReview}>아직 리뷰가 없습니다</p>
+            )}
+            <p className={styles.description}>{place.description}</p>
         </Link>
     );
 }
