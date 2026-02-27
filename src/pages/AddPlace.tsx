@@ -9,8 +9,8 @@ function AddPlace() {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        await createPlace(name, description);
-        navigate('/');
+        const place = await createPlace(name, description);
+        navigate(`/places/${place.id}`);
     };
 
     return (
