@@ -1,3 +1,8 @@
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
 .back {
     display: inline-block;
     margin-bottom: 1.5rem;
@@ -13,11 +18,17 @@
     margin-bottom: 2rem;
 }
 
+.headerTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+}
+
 .meta {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    margin-bottom: 0.5rem;
 }
 
 .badge {
@@ -32,6 +43,26 @@
 .location {
     font-size: 0.85rem;
     color: #999;
+}
+
+/* 북마크 버튼 */
+.bookmarkBtn {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+}
+
+.bookmarkBtn:hover {
+    background: #f9f9f9;
+}
+
+.bookmarkBtn.bookmarked {
+    border-color: #ff4757;
+    background: #fff0f0;
 }
 
 .header h2 {
@@ -56,6 +87,21 @@
     margin-bottom: 2rem;
 }
 
+.sectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.sectionHeader h3 {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
 .section h3 {
     font-size: 1.1rem;
     margin-bottom: 1rem;
@@ -63,9 +109,99 @@
     border-bottom: 1px solid #e0e0e0;
 }
 
+.smallBtn {
+    padding: 0.35rem 0.75rem;
+    background: #333;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.smallBtn:hover {
+    background: #555;
+}
+
 .empty {
     color: #999;
     font-size: 0.9rem;
+}
+
+/* 방문 예고 */
+.visitForm {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: #f9f9f9;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.visitRow {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.visitRow .field {
+    flex: 1;
+    min-width: 140px;
+}
+
+.visitList {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.visitItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background: #f9f9f9;
+    border-radius: 8px;
+    border-left: 3px solid #4CAF50;
+}
+
+.visitInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.visitDate {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.visitUser {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.visitMemo {
+    font-size: 0.8rem;
+    color: #999;
+}
+
+.deleteBtn {
+    padding: 0.25rem 0.5rem;
+    background: none;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    color: #999;
+    cursor: pointer;
+}
+
+.deleteBtn:hover {
+    border-color: #f44336;
+    color: #f44336;
 }
 
 /* 갤러리 */
@@ -132,6 +268,62 @@
     color: #666;
 }
 
+/* 리뷰 수정/삭제 버튼 */
+.reviewActions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.reviewActions button {
+    padding: 0.2rem 0.5rem;
+    background: none;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    color: #888;
+    cursor: pointer;
+}
+
+.reviewActions button:hover {
+    border-color: #333;
+    color: #333;
+}
+
+/* 리뷰 수정 폼 */
+.editForm {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.editForm textarea {
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    resize: vertical;
+}
+
+.editActions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.cancelBtn {
+    padding: 0.5rem 1rem;
+    background: white;
+    color: #666;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.cancelBtn:hover {
+    background: #f5f5f5;
+}
+
 /* 리뷰 카드 썸네일 */
 .reviewThumbnail {
     flex-shrink: 0;
@@ -183,8 +375,9 @@
     color: #666;
 }
 
-.field input[type="number"],
-.field textarea {
+.field input,
+.field textarea,
+.field select {
     padding: 0.5rem;
     border: 1px solid #ddd;
     border-radius: 6px;
@@ -198,10 +391,6 @@
 .field textarea {
     width: 100%;
     resize: vertical;
-}
-
-.field input[type="file"] {
-    font-size: 0.85rem;
 }
 
 /* 이미지 미리보기 */
@@ -269,4 +458,25 @@
     color: #333;
     font-weight: 600;
     text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .scoreInputs {
+        flex-direction: column;
+    }
+
+    .visitRow {
+        flex-direction: column;
+    }
+
+    .reviewHeader {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+
+    .scores {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
 }

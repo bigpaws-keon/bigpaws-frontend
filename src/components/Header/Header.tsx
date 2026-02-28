@@ -22,7 +22,7 @@ function Header() {
             <nav className={styles.nav}>
                 {user ? (
                     <>
-                        <span className={styles.nickname}>{user.nickname}님</span>
+                        <Link to="/mypage" className={styles.nickname}>{user.nickname}님</Link>
                         <button onClick={handleLogout} className={styles.logoutBtn}>로그아웃</button>
                     </>
                 ) : (

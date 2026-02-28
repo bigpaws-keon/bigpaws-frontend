@@ -23,3 +23,16 @@ export const createReview = async (
     });
     return response.data;
 };
+
+export const updateReview = async (
+    placeId: number,
+    reviewId: number,
+    request: ReviewCreateRequest,
+): Promise<Review> => {
+    const response = await api.put(`/api/places/${placeId}/reviews/${reviewId}`, request);
+    return response.data;
+};
+
+export const deleteReview = async (placeId: number, reviewId: number): Promise<void> => {
+    await api.delete(`/api/places/${placeId}/reviews/${reviewId}`);
+};
