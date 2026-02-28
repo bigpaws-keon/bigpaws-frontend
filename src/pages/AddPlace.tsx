@@ -14,17 +14,11 @@ function AddPlace() {
     const [neighborhood, setNeighborhood] = useState('');
     const [mapUrl, setMapUrl] = useState('');
 
-    const districts = region ? REGIONS[region] || {} : {};
-    const neighborhoods = district ? districts[district] || [] : [];
+    const districts = region ? REGIONS[region] || [] : [];
 
     const handleRegionChange = (value: string) => {
         setRegion(value);
         setDistrict('');
-        setNeighborhood('');
-    };
-
-    const handleDistrictChange = (value: string) => {
-        setDistrict(value);
         setNeighborhood('');
     };
 
@@ -62,22 +56,22 @@ function AddPlace() {
                     </select>
                 </div>
                 <div className={styles.field}>
-                    <label>구/군</label>
-                    <select value={district} onChange={(e) => handleDistrictChange(e.target.value)} required disabled={!region}>
+                    <label>구/군/시</label>
+                    <select value={district} onChange={(e) => setDistrict(e.target.value)} required disabled={!region}>
                         <option value="">선택</option>
-                        {Object.keys(districts).map((d) => (
+                        {districts.map((d) => (
                             <option key={d} value={d}>{d}</option>
                         ))}
                     </select>
                 </div>
                 <div className={styles.field}>
-                    <label>동/읍/면</label>
-                    <select value={neighborhood} onChange={(e) => setNeighborhood(e.target.value)} disabled={!district}>
-                        <option value="">선택 (선택사항)</option>
-                        {neighborhoods.map((n) => (
-                            <option key={n} value={n}>{n}</option>
-                        ))}
-                    </select>
+                    <label>동/읍/면 (선택)</label>
+                    <input
+                        value={neighborhood}
+                        onChange={(e) => setNeighborhood(e.target.value)}
+                        placeholder="예: 역삼동"
+                        disabled={!district}
+                    />
                 </div>
             </div>
             <div className={styles.field}>
