@@ -2,24 +2,146 @@
     margin-top: 24px;
 }
 
+.toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+}
+
 .button {
     display: inline-block;
     padding: 0.5rem 1rem;
-    margin-bottom: 24px;
     background-color: #333;
     color: white;
     border-radius: 8px;
     text-decoration: none;
+    font-size: 0.9rem;
 }
 
+.button:hover {
+    background-color: #555;
+}
+
+/* 검색바 */
+.searchBar {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 16px;
+}
+
+.searchInput {
+    flex: 1;
+    padding: 0.6rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.searchInput:focus {
+    border-color: #333;
+}
+
+.searchBtn {
+    padding: 0.6rem 1.2rem;
+    background: #333;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.searchBtn:hover {
+    background: #555;
+}
+
+/* 필터 */
+.filters {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.filterGroup {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.filterSelect {
+    padding: 0.45rem 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    background: white;
+    cursor: pointer;
+    outline: none;
+}
+
+.filterSelect:focus {
+    border-color: #333;
+}
+
+.clearBtn {
+    padding: 0.45rem 0.75rem;
+    background: none;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: #888;
+    cursor: pointer;
+}
+
+.clearBtn:hover {
+    background: #f5f5f5;
+    color: #555;
+}
+
+/* 결과 */
+.resultCount {
+    font-size: 0.85rem;
+    color: #999;
+    margin-bottom: 12px;
+}
+
+.empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #999;
+    padding: 3rem 0;
+}
+
+/* 그리드 */
 .grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1rem;
 }
 
+@media (max-width: 1024px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 @media (max-width: 768px) {
     .grid {
         grid-template-columns: 1fr;
+    }
+
+    .searchBar {
+        flex-direction: column;
+    }
+
+    .filterGroup {
+        width: 100%;
+    }
+
+    .filterSelect {
+        flex: 1;
     }
 }

@@ -10,6 +10,7 @@ export interface Place {
     avgKindnessScore: number;
     avgSizeScore: number;
     avgBigDogScore: number;
+    overallScore: number;
     reviewCount: number;
 }
 
@@ -21,4 +22,11 @@ export interface PlaceCreateRequest {
     district: string;
     neighborhood: string;
     mapUrl: string;
+}
+
+export interface PlaceSearchParams {
+    keyword?: string;
+    category?: string;
+    region?: string;
+    sort?: string;
 }

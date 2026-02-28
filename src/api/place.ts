@@ -1,8 +1,8 @@
 import api from './axios';
-import type { Place, PlaceCreateRequest } from '../types/place';
+import type { Place, PlaceCreateRequest, PlaceSearchParams } from '../types/place';
 
-export const getPlaces = async (): Promise<Place[]> => {
-    const response = await api.get('/api/places');
+export const getPlaces = async (params?: PlaceSearchParams): Promise<Place[]> => {
+    const response = await api.get('/api/places', { params });
     return response.data;
 };
 

@@ -1,33 +1,65 @@
 .card {
-    display: block;
-    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
     border: 1px solid #e0e0e0;
     border-radius: 12px;
     background: white;
     text-decoration: none;
     color: inherit;
     cursor: pointer;
-    transition: box-shadow 0.2s;
+    transition: box-shadow 0.2s, transform 0.2s;
+    overflow: hidden;
 }
 
 .card:hover {
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+/* 이미지 */
+.imageWrapper {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+}
+
+.image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 0.2rem 0.6rem;
+    background: rgba(0, 0, 0, 0.65);
+    color: white;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* 콘텐츠 */
+.content {
+    padding: 1rem 1.25rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
 }
 
 .cardHeader {
     display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.5rem;
+    flex-direction: column;
+    gap: 0.2rem;
 }
 
-.badge {
-    display: inline-block;
-    padding: 0.15rem 0.5rem;
-    background: #f0f0f0;
-    border-radius: 4px;
-    font-size: 0.75rem;
-    color: #555;
+.name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
 }
 
 .location {
@@ -35,33 +67,85 @@
     color: #999;
 }
 
-.name {
-    margin-bottom: 0.75rem;
-    font-size: 1.1rem;
-}
-
-.ratings {
-    padding-left: 1.2rem;
-    margin-bottom: 0.75rem;
-    font-size: 0.85rem;
-    color: #666;
+/* 점수 프로그레스 바 */
+.scores {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.4rem;
+}
+
+.scoreRow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.scoreLabel {
+    font-size: 0.78rem;
+    color: #666;
+    width: 68px;
+    flex-shrink: 0;
+}
+
+.barBg {
+    flex: 1;
+    height: 8px;
+    background: #e8e8e8;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.barFill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.scoreValue {
+    font-size: 0.78rem;
+    color: #555;
+    font-weight: 600;
+    width: 24px;
+    text-align: right;
+    flex-shrink: 0;
 }
 
 .noReview {
-    margin-bottom: 0.75rem;
     font-size: 0.85rem;
-    color: #999;
+    color: #bbb;
+    margin: 0;
 }
 
 .description {
-    font-size: 0.9rem;
-    color: #555;
+    font-size: 0.85rem;
+    color: #666;
     line-height: 1.5;
     overflow: hidden;
     display: -webkit-box;
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
+    margin: 0;
+}
+
+/* 하단 */
+.cardFooter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 0.5rem;
+    border-top: 1px solid #f0f0f0;
+}
+
+.reviewCount {
+    font-size: 0.78rem;
+    color: #999;
+}
+
+.overallScore {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #4CAF50;
+    background: #f0f9f0;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
 }
